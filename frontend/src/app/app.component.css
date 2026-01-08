@@ -1,0 +1,5 @@
+.app-container {
+  min-height: 100vh;
+  background: url('/assets/images/fondo-inventarios.png') no-repeat center center fixed;
+  background-size: cover;
+}

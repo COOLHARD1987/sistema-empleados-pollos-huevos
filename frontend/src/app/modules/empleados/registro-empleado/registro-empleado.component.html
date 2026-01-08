@@ -1,0 +1,216 @@
+<div class="overlay">
+  <h1>Pollos y Huevos de Cundinamarca</h1>
+  <h2>{{ titulo }}</h2>
+
+  <!-- Mensajes -->
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="success" class="success">{{ success }}</div>
+
+  <!-- Formulario -->
+  <form [formGroup]="empleadoForm" (ngSubmit)="onSubmit()">
+    
+    <!-- Datos Personales -->
+    <fieldset>
+      <legend>Datos Personales</legend>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" formControlName="nombre" 
+                 [class.is-invalid]="empleadoForm.get('nombre')?.invalid && empleadoForm.get('nombre')?.touched">
+          <div *ngIf="empleadoForm.get('nombre')?.invalid && empleadoForm.get('nombre')?.touched" class="error-text">
+            Nombre es requerido
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Tipo de documento *</label>
+          <select formControlName="tipoDocumento">
+            <option value="Cédula">Cédula</option>
+            <option value="Pasaporte">Pasaporte</option>
+            <option value="Cédula Extranjería">Cédula Extranjería</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Número de documento *</label>
+          <input type="text" formControlName="documento" 
+                 [class.is-invalid]="empleadoForm.get('documento')?.invalid && empleadoForm.get('documento')?.touched">
+          <div *ngIf="empleadoForm.get('documento')?.invalid && empleadoForm.get('documento')?.touched" class="error-text">
+            Documento es requerido (mínimo 5 caracteres)
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Fecha de nacimiento *</label>
+          <input type="date" formControlName="fechaNacimiento" 
+                 [class.is-invalid]="empleadoForm.get('fechaNacimiento')?.invalid && empleadoForm.get('fechaNacimiento')?.touched">
+          <div *ngIf="empleadoForm.get('fechaNacimiento')?.invalid && empleadoForm.get('fechaNacimiento')?.touched" class="error-text">
+            Fecha de nacimiento es requerida
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nacionalidad</label>
+          <input type="text" formControlName="nacionalidad">
+        </div>
+        
+        <div class="form-group">
+          <label>Estado civil</label>
+          <select formControlName="estadoCivil">
+            <option value="Soltero">Soltero</option>
+            <option value="Casado">Casado</option>
+            <option value="Divorciado">Divorciado</option>
+            <option value="Viudo">Viudo</option>
+            <option value="Unión Libre">Unión Libre</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Contacto -->
+    <fieldset>
+      <legend>Contacto</legend>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Dirección</label>
+          <input type="text" formControlName="direccion">
+        </div>
+        
+        <div class="form-group">
+          <label>Ciudad</label>
+          <input type="text" formControlName="ciudad">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" formControlName="telefono">
+        </div>
+        
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" formControlName="correo" 
+                 [class.is-invalid]="empleadoForm.get('correo')?.invalid && empleadoForm.get('correo')?.touched">
+          <div *ngIf="empleadoForm.get('correo')?.invalid && empleadoForm.get('correo')?.touched" class="error-text">
+            Ingrese un correo válido
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Información Laboral -->
+    <fieldset>
+      <legend>Información Laboral</legend>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cargo *</label>
+          <input type="text" formControlName="cargo" 
+                 [class.is-invalid]="empleadoForm.get('cargo')?.invalid && empleadoForm.get('cargo')?.touched">
+          <div *ngIf="empleadoForm.get('cargo')?.invalid && empleadoForm.get('cargo')?.touched" class="error-text">
+            Cargo es requerido
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Departamento *</label>
+          <input type="text" formControlName="departamento" 
+                 [class.is-invalid]="empleadoForm.get('departamento')?.invalid && empleadoForm.get('departamento')?.touched">
+          <div *ngIf="empleadoForm.get('departamento')?.invalid && empleadoForm.get('departamento')?.touched" class="error-text">
+            Departamento es requerido
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo de contrato</label>
+          <select formControlName="tipoContrato">
+            <option value="Término fijo">Término fijo</option>
+            <option value="Término indefinido">Término indefinido</option>
+            <option value="Prestación de servicios">Prestación de servicios</option>
+            <option value="Obra o labor">Obra o labor</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Fecha de ingreso *</label>
+          <input type="date" formControlName="fechaIngreso" 
+                 [class.is-invalid]="empleadoForm.get('fechaIngreso')?.invalid && empleadoForm.get('fechaIngreso')?.touched">
+          <div *ngIf="empleadoForm.get('fechaIngreso')?.invalid && empleadoForm.get('fechaIngreso')?.touched" class="error-text">
+            Fecha de ingreso es requerida
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jornada laboral</label>
+          <select formControlName="jornada">
+            <option value="Completa">Completa</option>
+            <option value="Parcial">Parcial</option>
+            <option value="Medio tiempo">Medio tiempo</option>
+            <option value="Turnos">Turnos</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Salario *</label>
+          <input type="number" step="0.01" formControlName="salario" 
+                 [class.is-invalid]="empleadoForm.get('salario')?.invalid && empleadoForm.get('salario')?.touched">
+          <div *ngIf="empleadoForm.get('salario')?.invalid && empleadoForm.get('salario')?.touched" class="error-text">
+            Salario es requerido y debe ser positivo
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label>Jefe inmediato</label>
+          <input type="text" formControlName="jefeInmediato">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Seguridad Social -->
+    <fieldset>
+      <legend>Seguridad Social</legend>
+      <div class="form-row">
+        <div class="form-group">
+          <label>EPS</label>
+          <input type="text" formControlName="eps">
+        </div>
+        
+        <div class="form-group">
+          <label>Fondo de pensiones (AFP)</label>
+          <input type="text" formControlName="afp">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>ARL</label>
+          <input type="text" formControlName="arl">
+        </div>
+        
+        <div class="form-group">
+          <label>Caja de compensación</label>
+          <input type="text" formControlName="cajaCompensacion">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Botones -->
+    <div class="form-buttons">
+      <button type="button" (click)="onCancel()" class="button-secondary">Cancelar</button>
+      <button type="submit" [disabled]="empleadoForm.invalid || loading" class="button">
+        <span *ngIf="!loading">{{ textoBoton }}</span>
+        <span *ngIf="loading">Procesando...</span>
+      </button>
+    </div>
+  </form>
+</div>

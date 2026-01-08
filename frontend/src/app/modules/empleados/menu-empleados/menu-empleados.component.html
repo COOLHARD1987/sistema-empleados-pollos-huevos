@@ -1,0 +1,14 @@
+<div class="overlay">
+  <h1>Pollos y Huevos de Cundinamarca</h1>
+  <h2>Módulo de Empleados</h2>
+  
+  <div *ngIf="usuarioActual" class="user-info">
+    <p>Bienvenido: <strong>{{ usuarioActual.nombre }}</strong></p>
+    <button (click)="cerrarSesion()" class="button-logout">Cerrar Sesión</button>
+  </div>
+
+  <div class="button-container">
+    <a [routerLink]="['/empleados/registro']" class="button">Registrar Empleado</a>
+    <a [routerLink]="['/empleados/lista']" class="button-secondary">Lista de Empleados</a>
+  </div>
+</div>

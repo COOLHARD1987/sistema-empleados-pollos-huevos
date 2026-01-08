@@ -1,0 +1,40 @@
+<div class="overlay">
+  <div class="login-box">
+    <h1>Pollos y Huevos de Cundinamarca</h1>
+    <img src="assets/images/logo-pollos-y-huevos.png" alt="Logo" class="logo">
+    <h2>Iniciar Sesión</h2>
+
+    <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <input 
+          type="text" 
+          formControlName="usuario" 
+          placeholder="Nombre del empleado"
+          [class.is-invalid]="loginForm.get('usuario')?.invalid && loginForm.get('usuario')?.touched">
+        <div *ngIf="loginForm.get('usuario')?.invalid && loginForm.get('usuario')?.touched" class="error-text">
+          Nombre es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <input 
+          type="password" 
+          formControlName="password" 
+          placeholder="Documento de identidad"
+          [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-text">
+          Documento es requerido
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid || loading" class="button">
+        <span *ngIf="!loading">Ingresar</span>
+        <span *ngIf="loading">Cargando...</span>
+      </button>
+    </form>
+
+    <div class="footer">© 2025 Todos los derechos reservados</div>
+  </div>
+</div>

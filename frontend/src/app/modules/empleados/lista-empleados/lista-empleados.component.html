@@ -1,0 +1,128 @@
+<div class="overlay">
+  <h1>Pollos y Huevos de Cundinamarca</h1>
+  <h2>Lista de Empleados</h2>
+
+  <!-- Mensajes -->
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="success" class="success">{{ success }}</div>
+
+  <!-- Filtros -->
+  <div class="filtros-container">
+    <div class="search-container">
+      <input 
+        type="text" 
+        [(ngModel)]="busqueda" 
+        placeholder="Buscar por nombre, documento o correo..."
+        (keyup.enter)="buscarEmpleados()">
+      <button (click)="buscarEmpleados()" class="button">Buscar</button>
+    </div>
+
+    <div class="filtros-row">
+      <input 
+        type="text" 
+        [(ngModel)]="departamentoFiltro" 
+        placeholder="Filtrar por departamento..."
+        (keyup.enter)="buscarEmpleados()">
+      <button (click)="limpiarFiltros()" class="button-secondary">Limpiar Filtros</button>
+      <button (click)="exportarCSV()" class="button-export">Exportar CSV</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando empleados...</p>
+  </div>
+
+  <!-- Tabla de empleados -->
+  <div *ngIf="!loading" class="table-container">
+    <div class="table-info">
+      <span>Total empleados: {{ totalEmpleados }}</span>
+      <span>Página {{ paginaActual }} de {{ getTotalPaginas() }}</span>
+      <span>Mostrando {{ empleados.length }} empleados</span>
+    </div>
+
+    <div class="table-responsive" *ngIf="empleados.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Documento</th>
+            <th>Cargo</th>
+            <th>Departamento</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Salario</th>
+            <th>Fecha Ingreso</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let empleado of empleados">
+            <td>{{ empleado.nombre }}</td>
+            <td>{{ empleado.documento }}</td>
+            <td>{{ empleado.cargo }}</td>
+            <td>{{ empleado.departamento }}</td>
+            <td>{{ empleado.telefono || 'N/A' }}</td>
+            <td>{{ empleado.correo || 'N/A' }}</td>
+            <td>{{ formatearSalario(empleado.salario) }}</td>
+            <td>{{ formatearFecha(empleado.fechaIngreso) }}</td>
+            <td>
+              <span [class.activo]="empleado.activo" [class.inactivo]="!empleado.activo">
+                {{ empleado.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="acciones">
+              <button (click)="editarEmpleado(empleado.id!)" class="edit-btn">Editar</button>
+              <button (click)="eliminarEmpleado(empleado.id!)" 
+                      [disabled]="!empleado.activo"
+                      class="delete-btn"
+                      title="Desactivar empleado">
+                Desactivar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sin resultados -->
+    <div *ngIf="!loading && empleados.length === 0" class="no-results">
+      <p>No se encontraron empleados</p>
+      <p *ngIf="busqueda || departamentoFiltro">Intenta con otros criterios de búsqueda</p>
+    </div>
+
+    <!-- Paginación -->
+    <div *ngIf="getTotalPaginas() > 1" class="pagination">
+      <button 
+        (click)="cambiarPagina(paginaActual - 1)" 
+        [disabled]="paginaActual === 1"
+        class="page-btn">
+        ◀ Anterior
+      </button>
+      
+      <div class="page-numbers">
+        <span *ngFor="let pagina of getNumeroPaginas()" 
+              (click)="cambiarPagina(pagina)"
+              [class.active]="pagina === paginaActual"
+              class="page-number">
+          {{ pagina }}
+        </span>
+      </div>
+      
+      <button 
+        (click)="cambiarPagina(paginaActual + 1)" 
+        [disabled]="paginaActual === getTotalPaginas()"
+        class="page-btn">
+        Siguiente ▶
+      </button>
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <div class="button-container">
+    <a routerLink="/empleados/registro" class="button">➕ Nuevo Empleado</a>
+    <a routerLink="/empleados/menu" class="button-secondary">🏠 Menú Principal</a>
+  </div>
+</div>
