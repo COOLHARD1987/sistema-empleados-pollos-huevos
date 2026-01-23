@@ -1,32 +1,26 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { RouterModule, Routes } from '@angular/router';
 
-import { MenuEmpleadosComponent } from './menu-empleados/menu-empleados.component';
-import { ListaEmpleadosComponent } from './lista-empleados/lista-empleados.component';
+// Componentes
 import { RegistroEmpleadoComponent } from './registro-empleado/registro-empleado.component';
+import { ListaEmpleadosComponent } from './lista-empleados/lista-empleados.component';
+import { MenuEmpleadosComponent } from './menu-empleados/menu-empleados.component';
 
-const routes: Routes = [
-  { path: '', redirectTo: 'menu', pathMatch: 'full' },
-  { path: 'menu', component: MenuEmpleadosComponent },
-  { path: 'lista', component: ListaEmpleadosComponent },
-  { path: 'registro', component: RegistroEmpleadoComponent },
-  { path: 'editar/:id', component: RegistroEmpleadoComponent }
-];
+// Routing
+import { EmpleadosRoutingModule } from './empleados-routing.module';
 
 @NgModule({
   declarations: [
-    MenuEmpleadosComponent,
+    RegistroEmpleadoComponent,
     ListaEmpleadosComponent,
-    RegistroEmpleadoComponent
+    MenuEmpleadosComponent
   ],
   imports: [
     CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterModule.forChild(routes)
-  ],
-  exports: [RouterModule]
+    FormsModule,           // Para [(ngModel)]
+    ReactiveFormsModule,   // Para [formGroup]
+    EmpleadosRoutingModule
+  ]
 })
 export class EmpleadosModule { }

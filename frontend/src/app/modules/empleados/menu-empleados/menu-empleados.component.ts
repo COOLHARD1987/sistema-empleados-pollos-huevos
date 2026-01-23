@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
@@ -9,11 +10,15 @@ import { AuthService } from '../../../core/services/auth.service';
 export class MenuEmpleadosComponent {
   usuarioActual: any = null;
 
-  constructor(private authService: AuthService) {
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {
     this.usuarioActual = this.authService.obtenerUsuario();
   }
 
   cerrarSesion(): void {
     this.authService.cerrarSesion();
+    this.router.navigate(['/login']);
   }
 }

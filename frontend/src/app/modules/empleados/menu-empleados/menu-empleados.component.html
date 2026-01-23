@@ -1,14 +1,27 @@
 <div class="overlay">
   <h1>Pollos y Huevos de Cundinamarca</h1>
   <h2>Módulo de Empleados</h2>
-  
-  <div *ngIf="usuarioActual" class="user-info">
-    <p>Bienvenido: <strong>{{ usuarioActual.nombre }}</strong></p>
-    <button (click)="cerrarSesion()" class="button-logout">Cerrar Sesión</button>
+
+  <!-- Información del Usuario -->
+  <div class="user-info" *ngIf="usuarioActual">
+    <p><strong>Bienvenido, {{usuarioActual.nombre || 'Usuario'}}</strong></p>
   </div>
 
   <div class="button-container">
-    <a [routerLink]="['/empleados/registro']" class="button">Registrar Empleado</a>
-    <a [routerLink]="['/empleados/lista']" class="button-secondary">Lista de Empleados</a>
+    <a routerLink="/empleados/registro" class="button">
+      Registrar Empleado
+    </a>
+
+    <a routerLink="/empleados/lista" class="button-secondary">
+      Lista de Empleados
+    </a>
+
+    <button (click)="cerrarSesion()" class="button-logout">
+      Cerrar Sesión
+    </button>
+  </div>
+
+  <div class="footer">
+    © 2025 Sistema de Gestión de Empleados. Todos los derechos reservados.
   </div>
 </div>

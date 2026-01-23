@@ -32,9 +32,8 @@ router.put('/perfil',
 router.put('/cambiar-password', validarCambioPassword, authController.cambiarPassword);
 router.post('/logout', authController.logout);
 
-// Rutas de administración (solo admin)
-router.get('/usuarios', authMiddleware.verificarRol('admin'), async (req, res) => {
-    // Implementar lista de usuarios si se necesita
+// Rutas de administración (solo admin) - CORREGIDO
+router.get('/usuarios', authMiddleware.verificarRol('admin'), (req, res) => {
     res.json({ message: 'Lista de usuarios (solo admin)' });
 });
 

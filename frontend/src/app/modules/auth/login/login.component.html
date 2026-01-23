@@ -1,19 +1,24 @@
 <div class="overlay">
   <div class="login-box">
     <h1>Pollos y Huevos de Cundinamarca</h1>
-    <img src="assets/images/logo-pollos-y-huevos.png" alt="Logo" class="logo">
+    
+    <!-- LOGO - Usando la imagen que proporcionaste -->
+    <img src="assets/images/logo-pollos-y-huevos.png" alt="Logo Pollos y Huevos de Cundinamarca" class="logo">
+    
     <h2>Iniciar Sesión</h2>
 
+    <!-- Mensaje de error -->
     <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
 
+    <!-- Formulario Angular (MANTENIENDO tu estructura original) -->
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       <div class="form-group">
         <input 
           type="text" 
-          formControlName="usuario" 
+          formControlName="nombre" 
           placeholder="Nombre del empleado"
-          [class.is-invalid]="loginForm.get('usuario')?.invalid && loginForm.get('usuario')?.touched">
-        <div *ngIf="loginForm.get('usuario')?.invalid && loginForm.get('usuario')?.touched" class="error-text">
+          [class.is-invalid]="loginForm.get('nombre')?.invalid && loginForm.get('nombre')?.touched">
+        <div *ngIf="loginForm.get('nombre')?.invalid && loginForm.get('nombre')?.touched" class="error-text">
           Nombre es requerido
         </div>
       </div>
@@ -21,10 +26,10 @@
       <div class="form-group">
         <input 
           type="password" 
-          formControlName="password" 
+          formControlName="documento" 
           placeholder="Documento de identidad"
-          [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
-        <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-text">
+          [class.is-invalid]="loginForm.get('documento')?.invalid && loginForm.get('documento')?.touched">
+        <div *ngIf="loginForm.get('documento')?.invalid && loginForm.get('documento')?.touched" class="error-text">
           Documento es requerido
         </div>
       </div>

@@ -5,7 +5,7 @@ import { AuthGuard } from './core/guards/auth.guard';
 const routes: Routes = [
   { 
     path: '', 
-    redirectTo: '/login', 
+    redirectTo: '/login', // Ruta absoluta corregida
     pathMatch: 'full' 
   },
   { 
@@ -14,8 +14,8 @@ const routes: Routes = [
   },
   { 
     path: 'empleados', 
-    canActivate: [AuthGuard],
-    loadChildren: () => import('./modules/empleados/empleados.module').then(m => m.EmpleadosModule) 
+    loadChildren: () => import('./modules/empleados/empleados.module').then(m => m.EmpleadosModule),
+    canActivate: [AuthGuard] 
   },
   { 
     path: '**', 

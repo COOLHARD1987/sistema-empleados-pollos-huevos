@@ -37,30 +37,30 @@ export class RegistroEmpleadoComponent implements OnInit {
 
   createForm(): FormGroup {
     return this.fb.group({
-      // Datos Personales
+      // Datos Personales - Solo nombre, tipoDocumento y documento son requeridos
       nombre: ['', Validators.required],
       tipoDocumento: ['Cédula', Validators.required],
       documento: ['', [Validators.required, Validators.minLength(5)]],
-      fechaNacimiento: ['', Validators.required],
+      fechaNacimiento: [''],
       nacionalidad: ['Colombiana'],
       estadoCivil: ['Soltero'],
 
-      // Contacto
+      // Contacto - Ninguno requerido
       direccion: [''],
       ciudad: [''],
       telefono: [''],
       correo: ['', Validators.email],
 
-      // Información Laboral
-      cargo: ['', Validators.required],
-      departamento: ['', Validators.required],
+      // Información Laboral - Ninguno requerido
+      cargo: [''],
+      departamento: [''],
       tipoContrato: ['Término fijo'],
-      fechaIngreso: ['', Validators.required],
+      fechaIngreso: [''],
       jornada: ['Completa'],
-      salario: [null, [Validators.required, Validators.min(0)]],
+      salario: [null],
       jefeInmediato: [''],
 
-      // Seguridad Social
+      // Seguridad Social - Ninguno requerido
       eps: [''],
       afp: [''],
       arl: [''],
@@ -114,7 +114,7 @@ export class RegistroEmpleadoComponent implements OnInit {
               this.router.navigate(['/empleados/lista']);
             }, 2000);
           } else {
-            this.error = response.error || 'Error al actualizar';
+            this.error = (response as any).error || 'Error al actualizar';
           }
           this.loading = false;
         },
@@ -133,7 +133,7 @@ export class RegistroEmpleadoComponent implements OnInit {
               this.router.navigate(['/empleados/lista']);
             }, 2000);
           } else {
-            this.error = response.error || 'Error al registrar';
+            this.error = (response as any).error || 'Error al registrar';
           }
           this.loading = false;
         },
@@ -166,9 +166,5 @@ export class RegistroEmpleadoComponent implements OnInit {
 
   get textoBoton(): string {
     return this.esEdicion ? 'Actualizar Empleado' : 'Registrar Empleado';
-  }
-
-  onCancel(): void {
-    this.router.navigate(['/empleados/lista']);
   }
 }

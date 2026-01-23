@@ -1,5 +1,6 @@
+/* app.component.css */
 .app-container {
   min-height: 100vh;
-  background: url('/assets/images/fondo-inventarios.png') no-repeat center center fixed;
+  background: url('assets/images/modulo-inventarios.png') no-repeat center center fixed;
   background-size: cover;
 }

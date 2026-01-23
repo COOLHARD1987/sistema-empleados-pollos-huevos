@@ -43,12 +43,8 @@
         </div>
         
         <div class="form-group">
-          <label>Fecha de nacimiento *</label>
-          <input type="date" formControlName="fechaNacimiento" 
-                 [class.is-invalid]="empleadoForm.get('fechaNacimiento')?.invalid && empleadoForm.get('fechaNacimiento')?.touched">
-          <div *ngIf="empleadoForm.get('fechaNacimiento')?.invalid && empleadoForm.get('fechaNacimiento')?.touched" class="error-text">
-            Fecha de nacimiento es requerida
-          </div>
+          <label>Fecha de nacimiento</label>
+          <input type="date" formControlName="fechaNacimiento">
         </div>
       </div>
 
@@ -108,21 +104,13 @@
       <legend>Información Laboral</legend>
       <div class="form-row">
         <div class="form-group">
-          <label>Cargo *</label>
-          <input type="text" formControlName="cargo" 
-                 [class.is-invalid]="empleadoForm.get('cargo')?.invalid && empleadoForm.get('cargo')?.touched">
-          <div *ngIf="empleadoForm.get('cargo')?.invalid && empleadoForm.get('cargo')?.touched" class="error-text">
-            Cargo es requerido
-          </div>
+          <label>Cargo</label>
+          <input type="text" formControlName="cargo">
         </div>
         
         <div class="form-group">
-          <label>Departamento *</label>
-          <input type="text" formControlName="departamento" 
-                 [class.is-invalid]="empleadoForm.get('departamento')?.invalid && empleadoForm.get('departamento')?.touched">
-          <div *ngIf="empleadoForm.get('departamento')?.invalid && empleadoForm.get('departamento')?.touched" class="error-text">
-            Departamento es requerido
-          </div>
+          <label>Departamento</label>
+          <input type="text" formControlName="departamento">
         </div>
       </div>
 
@@ -138,12 +126,8 @@
         </div>
         
         <div class="form-group">
-          <label>Fecha de ingreso *</label>
-          <input type="date" formControlName="fechaIngreso" 
-                 [class.is-invalid]="empleadoForm.get('fechaIngreso')?.invalid && empleadoForm.get('fechaIngreso')?.touched">
-          <div *ngIf="empleadoForm.get('fechaIngreso')?.invalid && empleadoForm.get('fechaIngreso')?.touched" class="error-text">
-            Fecha de ingreso es requerida
-          </div>
+          <label>Fecha de ingreso</label>
+          <input type="date" formControlName="fechaIngreso">
         </div>
       </div>
 
@@ -159,12 +143,8 @@
         </div>
         
         <div class="form-group">
-          <label>Salario *</label>
-          <input type="number" step="0.01" formControlName="salario" 
-                 [class.is-invalid]="empleadoForm.get('salario')?.invalid && empleadoForm.get('salario')?.touched">
-          <div *ngIf="empleadoForm.get('salario')?.invalid && empleadoForm.get('salario')?.touched" class="error-text">
-            Salario es requerido y debe ser positivo
-          </div>
+          <label>Salario</label>
+          <input type="number" step="0.01" formControlName="salario">
         </div>
       </div>
 
@@ -206,8 +186,8 @@
 
     <!-- Botones -->
     <div class="form-buttons">
-      <button type="button" (click)="onCancel()" class="button-secondary">Cancelar</button>
-      <button type="submit" [disabled]="empleadoForm.invalid || loading" class="button">
+      <a routerLink="/empleados" class="button">Regresar al Menú</a>
+      <button type="submit" [disabled]="empleadoForm.invalid || loading" class="button-secondary">
         <span *ngIf="!loading">{{ textoBoton }}</span>
         <span *ngIf="loading">Procesando...</span>
       </button>

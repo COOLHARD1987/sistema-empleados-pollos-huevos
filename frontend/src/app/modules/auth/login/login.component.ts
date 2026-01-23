@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, NgZone } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
@@ -10,67 +10,44 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class LoginComponent implements OnInit {
   loginForm: FormGroup;
-  errorMsg: string = '';
-  loading: boolean = false;
-  returnUrl: string = '';
+  loading = false;
+  errorMsg = '';
 
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private route: ActivatedRoute
+    private ngZone: NgZone
   ) {
     this.loginForm = this.fb.group({
-      usuario: ['', Validators.required],
-      password: ['', Validators.required]
+      nombre: ['', Validators.required],
+      documento: ['', Validators.required]
     });
   }
 
   ngOnInit(): void {
-    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/empleados/menu';
-    
-    if (this.authService.estaAutenticado()) {
-      this.router.navigate([this.returnUrl]);
-    }
-    
-    if (this.route.snapshot.queryParams['sessionExpired']) {
-      this.errorMsg = 'Su sesión ha expirado. Por favor, inicie sesión nuevamente.';
-    }
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
   }
 
   onSubmit(): void {
-    if (this.loginForm.invalid) {
-      this.marcarControlesComoSucios();
-      return;
-    }
+    if (this.loginForm.invalid) return;
 
     this.loading = true;
     this.errorMsg = '';
 
-    const { usuario, password } = this.loginForm.value;
+    const { nombre, documento } = this.loginForm.value;
 
-    this.authService.login(usuario, password).subscribe({
-      next: (response) => {
-        this.loading = false;
-        
-        if (response.success) {
-          this.router.navigate([this.returnUrl]);
-        } else {
-          this.errorMsg = response.error || 'Error en el login';
-        }
+    this.authService.login(nombre, documento).subscribe({
+      next: (res) => {
+        this.ngZone.run(() => {
+          this.router.navigate(['/empleados']);
+        });
       },
-      error: (error) => {
+      error: (err) => {
         this.loading = false;
-        this.errorMsg = error || 'Error de conexión con el servidor';
-      }
-    });
-  }
-
-  private marcarControlesComoSucios(): void {
-    Object.keys(this.loginForm.controls).forEach(key => {
-      const control = this.loginForm.get(key);
-      if (control?.invalid) {
-        control.markAsTouched();
+        this.errorMsg = 'Credenciales inválidas o error de servidor';
+        console.error(err);
       }
     });
   }

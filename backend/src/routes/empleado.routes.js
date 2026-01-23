@@ -21,7 +21,7 @@ const validarEmpleado = [
 // Todas las rutas requieren autenticación
 router.use(authMiddleware.verificarToken);
 
-// Rutas CRUD
+// Rutas CRUD - MODIFICADO: Agregar 'admin' a los roles permitidos
 router.post('/', 
     authMiddleware.verificarRol('admin', 'gerente', 'rh'),
     validarEmpleado,

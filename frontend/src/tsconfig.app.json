@@ -1,0 +1,14 @@
+# En la carpeta src
+cd src
+
+echo { > tsconfig.app.json
+echo   "extends": "../tsconfig.json", >> tsconfig.app.json
+echo   "compilerOptions": { >> tsconfig.app.json
+echo     "outDir": "../out-tsc/app", >> tsconfig.app.json
+echo     "types": [] >> tsconfig.app.json
+echo   }, >> tsconfig.app.json
+echo   "files": ["main.ts"], >> tsconfig.app.json
+echo   "include": ["**/*.d.ts"] >> tsconfig.app.json
+echo } >> tsconfig.app.json
+
+cd ....

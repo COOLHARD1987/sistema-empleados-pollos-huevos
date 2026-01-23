@@ -1,11 +1,28 @@
+/* Estilo del body debe ir en styles.css global, pero aquí mantenemos el overlay */
 .overlay {
-  max-width: 900px;
-  text-align: center;
+  background-color: rgba(255, 255, 255, 0.88);
   margin: 30px auto;
   padding: 30px 40px;
-  background-color: rgba(255, 255, 255, 0.88);
+  max-width: 900px;
   border-radius: 15px;
   box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+h1, h2 {
+  text-align: center;
+  margin: 0;
+}
+
+h1 {
+  color: #6c2c00;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+h2 {
+  color: #b37500;
+  margin-bottom: 30px;
 }
 
 .user-info {
@@ -24,19 +41,57 @@
   flex-wrap: wrap;
 }
 
-.button-logout {
-  background: #dc3545;
-  color: white;
-  padding: 8px 20px;
+/* ESTILOS COMUNES PARA TODOS LOS BOTONES */
+.button, .button-secondary, .button-logout {
+  padding: 15px 30px;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
-  margin-top: 10px;
-  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  min-width: 180px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* BOTÓN REGISTRAR EMPLEADO */
+.button {
+  background: #D6D685;
+  color: #6c2c00;
+}
+
+.button:hover {
+  background: #c4c473;
+  color: #5a2400;
+}
+
+/* BOTÓN LISTA DE EMPLEADOS */
+.button-secondary {
+  background: #B8D685;
+  color: #254D1B;
+}
+
+.button-secondary:hover {
+  background: #a6c473;
+  color: #1a3a14;
+}
+
+/* BOTÓN CERRAR SESIÓN - VERDE MUY OSCURO */
+.button-logout {
+  background: #155724; /* VERDE MUY OSCURO */
+  color: white;
 }
 
 .button-logout:hover {
-  background: #c82333;
+  background: #0c3d18; /* Verde casi negro */
+}
+
+.footer {
+  margin-top: 40px;
+  color: #666;
+  font-size: 14px;
 }
 
 @media (max-width: 768px) {
@@ -45,7 +100,7 @@
     align-items: center;
   }
   
-  .button, .button-secondary {
+  .button, .button-secondary, .button-logout {
     width: 100%;
     margin-bottom: 10px;
   }

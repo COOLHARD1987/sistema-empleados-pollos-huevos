@@ -1,10 +1,27 @@
+/* Estilo del body debe ir en styles.css global, pero aquí mantenemos el overlay */
 .overlay {
-  max-width: 900px;
+  background-color: rgba(255, 255, 255, 0.88);
   margin: 30px auto;
   padding: 30px 40px;
-  background-color: rgba(255, 255, 255, 0.88);
+  max-width: 900px;
   border-radius: 15px;
   box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h1, h2 {
+  text-align: center;
+  margin: 0;
+}
+
+h1 {
+  color: #6c2c00;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+h2 {
+  color: #b37500;
+  margin-bottom: 30px;
 }
 
 fieldset {
@@ -18,7 +35,6 @@ legend {
   font-weight: bold;
   color: #333;
   padding: 0 10px;
-  font-size: 18px;
 }
 
 .form-row {
@@ -47,10 +63,11 @@ legend {
 
 .form-group input,
 .form-group select {
-  padding: 10px;
-  border: 1px solid #ddd;
+  padding: 8px;
+  border: 1px solid #ccc;
   border-radius: 4px;
-  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-group input.is-invalid,
@@ -84,16 +101,45 @@ legend {
 
 .form-buttons {
   display: flex;
-  justify-content: flex-end;
-  gap: 15px;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #eee;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 28px;
+  clear: both;
 }
 
-.form-buttons button {
-  min-width: 150px;
-  padding: 12px 25px;
+.button {
+  background: #B8D685;
+  color: #254D1B;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+.button:hover {
+  background: #a6c473;
+  color: #1a3a14;
+}
+
+.button-secondary {
+  background: #D6D685;
+  color: #6c2c00;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+.button-secondary:hover {
+  background: #c4c473;
+  color: #5a2400;
 }
 
 @media (max-width: 768px) {
@@ -107,10 +153,11 @@ legend {
   
   .form-buttons {
     flex-direction: column;
+    gap: 10px;
   }
   
-  .form-buttons button {
+  .button, .button-secondary {
     width: 100%;
-    margin-bottom: 10px;
+    text-align: center;
   }
 }

@@ -36,7 +36,7 @@ export class AuthService {
 
   login(nombre: string, documento: string): Observable<any> {
     return new Observable(observer => {
-      this.apiService.post('/auth/login', { nombre, documento })
+      this.apiService.post('/auth/login', { nombre, documento })  // RUTA CORREGIDA
         .subscribe({
           next: (response: any) => {
             if (response.success && response.token) {
